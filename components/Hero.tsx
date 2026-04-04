@@ -1,4 +1,5 @@
 import Image from "next/image";
+import PaymentButton from "./PaymentButton";
 
 export default function Hero() {
   return (
@@ -22,9 +23,7 @@ export default function Hero() {
           </p>
 
           <div className="flex flex-wrap gap-4 pt-4">
-            <button className="hero-gradient text-on-primary-fixed px-8 py-4 rounded-xl font-bold text-lg shadow-xl shadow-primary-container/20 transition-transform hover:scale-[1.02]">
-              Try it Free
-            </button>
+            <PaymentButton></PaymentButton>
             <button className="bg-surface-bright/10 backdrop-blur-md text-primary border border-outline-variant/30 px-8 py-4 rounded-xl font-bold text-lg transition-colors hover:bg-surface-bright/20">
               How it Works
             </button>
