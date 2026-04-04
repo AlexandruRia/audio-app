@@ -2,6 +2,12 @@
 
 export default function PaymentButton() {
   const handleCheckout = async () => {
+      await fetch("/api/log-click", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({  }),
+    });
+
     const res = await fetch("/api/checkout", {
       method: "POST",
     });

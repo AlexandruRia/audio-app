@@ -1,6 +1,9 @@
 import Stripe from "stripe";
 import { headers } from "next/headers";
 
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { db } from "@/lib/firebase-admin";
+
 export const runtime = "nodejs";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
@@ -30,10 +33,16 @@ export async function POST(req: Request) {
 
   switch (event.type) {
     case "checkout.session.completed":
-      const session = event.data.object as Stripe.Checkout.Session;
+        const session = event.data.object as Stripe.Checkout.Session;
+        const email = session.customer_details?.email;
 
-      console.log("✅ Payment successful:", session.id);
-      break;
+        console.log("✅ Payment successful:", session.id);
+
+        await db.collection("subscriptions").add({
+            email: email,
+            stripeSessionId: session.id
+        });
+        break
 
     case "payment_intent.payment_failed":
       console.log("❌ Payment failed");
